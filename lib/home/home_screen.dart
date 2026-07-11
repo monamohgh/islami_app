@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:introduction_screen/introduction_screen.dart'
-    show IntroductionScreen, PageDecoration, PageViewModelen, PageViewModel, DotsDecorator;
+import 'package:introduction_screen/introduction_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,6 +15,12 @@ class HomeScreen extends StatelessWidget {
           Expanded(
             child: IntroductionScreen(
               globalBackgroundColor: Color(0xff202020),
+              baseBtnStyle: TextButton.styleFrom(
+                foregroundColor: const Color(
+                    0xffE2BE7F), // لون النص الافتراضي للأزرار
+
+                // splashFactory: NoSplash.splashFactory,//إلغاء تأثير الـ Splash البنفسجي تماماً
+              ),
               pages: [
                 PageViewModel(
                   title: '',
@@ -92,15 +97,11 @@ class HomeScreen extends StatelessWidget {
                   MaterialPageRoute(builder: (_) => const HomeScreen()),
                 );
               },
-              onSkip: () {
-                // Fallback logic when user chooses to skip early
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => const HomeScreen()),
-                );
-              },
+
 
               // 3. Define control buttons and settings
               showBackButton: true,
+
               // showSkipButton: true,
               // skip: const Text("skip", style: TextStyle(fontWeight: FontWeight.w600,color: Color(0xffE2BE7F)),),
               next: const Text("Next", style: TextStyle(
