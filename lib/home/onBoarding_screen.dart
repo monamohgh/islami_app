@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
+import 'package:islami_app/utils/app_assets.dart';
 
 import 'home_screen.dart';
 
@@ -13,7 +14,7 @@ class OnboardingScreen extends StatelessWidget {
       body: Column(
         spacing: 15,
         children: [
-          Image(image: AssetImage('assets/images/appbar.png')),
+          Image(image: AssetImage(AppAssets.appBar)),
           Expanded(
             child: IntroductionScreen(
               globalBackgroundColor: Color(0xff202020),
@@ -29,7 +30,7 @@ class OnboardingScreen extends StatelessWidget {
                   body: "Welcome To Islami App",
                   image: Center(
                     child: Image.asset(
-                      "assets/images/welcome.png",
+                      AppAssets.welcome,
                       height: 250.0,
                     ),
                   ),
@@ -46,7 +47,7 @@ class OnboardingScreen extends StatelessWidget {
                   body: "We Are Very Excited To Have You In Our Community",
                   image: Center(
                     child: Image.asset(
-                      "assets/images/mosque.png",
+                      AppAssets.mosque,
                       height: 250.0,
                     ),
                   ),
@@ -67,7 +68,7 @@ class OnboardingScreen extends StatelessWidget {
                   body: "Read, and your Lord is the Most Generous",
                   image: Center(
                     child: Image.asset(
-                      "assets/images/quran.png",
+                      AppAssets.quran,
                       height: 250.0,
                     ),
                   ),
@@ -88,7 +89,7 @@ class OnboardingScreen extends StatelessWidget {
                   body: "Praise the name of your Lord, the Most High",
                   image: Center(
                     child: Image.asset(
-                      "assets/images/hands.png",
+                      AppAssets.hands,
                       height: 250.0,
                     ),
                   ),
@@ -109,7 +110,7 @@ class OnboardingScreen extends StatelessWidget {
                   body:
                       "You can listen to the Holy Quran Radio through the application for free and easily",
                   image: Center(
-                    child: Image.asset("assets/images/mic.png", height: 250.0),
+                    child: Image.asset(AppAssets.mic, height: 250.0),
                   ),
                   decoration: const PageDecoration(
                     titleTextStyle: TextStyle(
@@ -129,7 +130,7 @@ class OnboardingScreen extends StatelessWidget {
               onDone: () {
                 // Navigate to your app's home screen when user completes onboarding
                 Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => const HomeScreen()),
+                  MaterialPageRoute(builder: (_) => HomeScreen()),
                 );
               },
 
