@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:islami_app/utils/app_assets.dart';
+import 'package:islami_app/utils/app_colors.dart';
 
+import '../utils/app_styles.dart';
+import '../utils/size_config.dart';
 import 'home_screen.dart';
 
 class OnboardingScreen extends StatelessWidget {
@@ -10,18 +13,17 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xff202020),
+      backgroundColor: AppColors.black,
       body: Column(
-        spacing: 15,
+        spacing: SizeConfig.getHeight(context) * 0.06,
         children: [
           Image(image: AssetImage(AppAssets.appBar)),
           Expanded(
             child: IntroductionScreen(
-              globalBackgroundColor: Color(0xff202020),
+              globalBackgroundColor: AppColors.black,
               baseBtnStyle: TextButton.styleFrom(
-                foregroundColor: const Color(
-                  0xffE2BE7F,
-                ), // لون النص الافتراضي للأزرار
+                  foregroundColor: AppColors
+                      .primary // لون النص الافتراضي للأزرار
                 // splashFactory: NoSplash.splashFactory,//إلغاء تأثير الـ Splash البنفسجي تماماً
               ),
               pages: [
@@ -29,80 +31,43 @@ class OnboardingScreen extends StatelessWidget {
                   title: '',
                   body: "Welcome To Islami App",
                   image: Center(
-                    child: Image.asset(
-                      AppAssets.welcome,
-                      height: 250.0,
-                    ),
+                    child: Image.asset(AppAssets.welcome, height: 250.0),
                   ),
-                  decoration: const PageDecoration(
-                    bodyTextStyle: TextStyle(
-                      fontSize: 24.0,
-                      color: Color(0xffE2BE7F),
-                      fontWeight: FontWeight.bold,
-                    ),
+                  decoration: PageDecoration(
+                    bodyTextStyle: AppStyles.bold24Primary,
                   ),
                 ),
                 PageViewModel(
                   title: "Welcome To Islami",
                   body: "We Are Very Excited To Have You In Our Community",
                   image: Center(
-                    child: Image.asset(
-                      AppAssets.mosque,
-                      height: 250.0,
-                    ),
+                    child: Image.asset(AppAssets.mosque, height: 250.0),
                   ),
-                  decoration: const PageDecoration(
-                    titleTextStyle: TextStyle(
-                      fontSize: 24.0,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xffE2BE7F),
-                    ),
-                    bodyTextStyle: TextStyle(
-                      fontSize: 20.0,
-                      color: Color(0xffE2BE7F),
-                    ),
+                  decoration: PageDecoration(
+                    titleTextStyle: AppStyles.bold24Primary,
+                    bodyTextStyle: AppStyles.bold20Primary,
                   ),
                 ),
                 PageViewModel(
                   title: "Reading the Quran",
                   body: "Read, and your Lord is the Most Generous",
                   image: Center(
-                    child: Image.asset(
-                      AppAssets.quran,
-                      height: 250.0,
-                    ),
+                    child: Image.asset(AppAssets.quran, height: 250.0),
                   ),
-                  decoration: const PageDecoration(
-                    titleTextStyle: TextStyle(
-                      fontSize: 24.0,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xffE2BE7F),
-                    ),
-                    bodyTextStyle: TextStyle(
-                      fontSize: 20.0,
-                      color: Color(0xffE2BE7F),
-                    ),
+                  decoration: PageDecoration(
+                    titleTextStyle: AppStyles.bold24Primary,
+                    bodyTextStyle: AppStyles.bold20Primary,
                   ),
                 ),
                 PageViewModel(
                   title: "Bearish",
                   body: "Praise the name of your Lord, the Most High",
                   image: Center(
-                    child: Image.asset(
-                      AppAssets.hands,
-                      height: 250.0,
-                    ),
+                    child: Image.asset(AppAssets.hands, height: 250.0),
                   ),
-                  decoration: const PageDecoration(
-                    titleTextStyle: TextStyle(
-                      fontSize: 24.0,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xffE2BE7F),
-                    ),
-                    bodyTextStyle: TextStyle(
-                      fontSize: 20.0,
-                      color: Color(0xffE2BE7F),
-                    ),
+                  decoration: PageDecoration(
+                    titleTextStyle: AppStyles.bold24Primary,
+                    bodyTextStyle: AppStyles.bold20Primary,
                   ),
                 ),
                 PageViewModel(
@@ -112,16 +77,9 @@ class OnboardingScreen extends StatelessWidget {
                   image: Center(
                     child: Image.asset(AppAssets.mic, height: 250.0),
                   ),
-                  decoration: const PageDecoration(
-                    titleTextStyle: TextStyle(
-                      fontSize: 24.0,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xffE2BE7F),
-                    ),
-                    bodyTextStyle: TextStyle(
-                      fontSize: 20.0,
-                      color: Color(0xffE2BE7F),
-                    ),
+                  decoration: PageDecoration(
+                    titleTextStyle: AppStyles.bold24Primary,
+                    bodyTextStyle: AppStyles.bold20Primary,
                   ),
                 ),
               ],
@@ -139,35 +97,19 @@ class OnboardingScreen extends StatelessWidget {
 
               // showSkipButton: true,
               // skip: const Text("skip", style: TextStyle(fontWeight: FontWeight.w600,color: Color(0xffE2BE7F)),),
-              next: const Text(
-                "Next",
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xffE2BE7F),
-                ),
-              ),
-              back: const Text(
-                "Back",
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xffE2BE7F),
-                ),
-              ),
-              done: const Text(
-                "Finish",
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xffE2BE7F),
-                ),
-              ),
+              next: Text("Next", style: AppStyles.bold16Primary),
+              back: Text("Back", style: AppStyles.bold16Primary),
+              done: Text("Finish", style: AppStyles.bold16Primary),
 
               // 4. Style page progression dots indicator
               dotsDecorator: DotsDecorator(
                 size: const Size.square(10.0),
                 activeSize: const Size(20.0, 10.0),
-                activeColor: Color(0xffE2BE7F),
-                color: Color(0xff707070),
-                spacing: const EdgeInsets.symmetric(horizontal: 3.0),
+                activeColor: AppColors.primary,
+                color: AppColors.gray,
+                spacing: EdgeInsets.symmetric(
+                    horizontal: SizeConfig.getWidth(context) * 0.01
+                ),
                 activeShape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25.0),
                 ),

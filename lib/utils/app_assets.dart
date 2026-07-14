@@ -15,4 +15,6 @@ class AppAssets {
   static const String sebhaBg = 'assets/images/sebha_bg.png';
   static const String radioBg = 'assets/images/radio_bg.png';
   static const String timeBg = 'assets/images/time_bg.png';
+  static const String imageMostRecently = 'assets/images/img_most_recent.png';
+  static const String suraNumber = 'assets/images/sura_number.png';
 }

@@ -7,6 +7,9 @@ import 'package:islami_app/home/tabs/sebha/sebha_tab.dart';
 import 'package:islami_app/home/tabs/time/time_tab.dart';
 import 'package:islami_app/utils/app_assets.dart';
 import 'package:islami_app/utils/app_colors.dart';
+import 'package:islami_app/utils/app_styles.dart';
+
+import '../utils/size_config.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -15,34 +18,49 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int selectedIndex = 0;
-  List<Widget>tabList = [
-    QuranTab(), HadethTab(), SebhaTab(), RadioTab(), TimeTab()
+  List<Widget> tabList = [
+    QuranTab(),
+    HadethTab(),
+    SebhaTab(),
+    RadioTab(),
+    TimeTab(),
   ];
-  List<String>backgroundImages = [
+  List<String> backgroundImages = [
     AppAssets.quranBg,
     AppAssets.hadethBg,
     AppAssets.sebhaBg,
     AppAssets.radioBg,
     AppAssets.timeBg,
-
-
   ];
+
+  ///  Map=>third way to handle the BackgroundImage of the tabs
+// Map<int,String>imagesList={
+//   0:AppAssets.quranBg,
+//   1:AppAssets.hadethBg,
+//   2:AppAssets.sebhaBg,
+//   3:AppAssets.radioBg,
+//   4:AppAssets.timeBg,
+// };
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         Image(
-          image: AssetImage(backgroundImages[selectedIndex]),
+          image: AssetImage(
+            // getBackgroundImage()// the usage of second way to handle the BackgroundImage of the tabs
+              backgroundImages[selectedIndex]
+            // imagesList[selectedIndex]!,
+          ),
           width: double.infinity,
           height: double.infinity,
           fit: BoxFit.fill,
         ),
-
         Scaffold(
           backgroundColor: AppColors.transparentColor,
           bottomNavigationBar: Theme(
             data: Theme.of(context).copyWith(canvasColor: AppColors.primary),
             child: BottomNavigationBar(
+              selectedLabelStyle: AppStyles.bold12White,
               currentIndex: selectedIndex,
               onTap: (index) {
                 setState(() {
@@ -61,21 +79,43 @@ class _HomeScreenState extends State<HomeScreen> {
               // backgroundColor: AppColors.primary,// to set backgroundColor for 3 items or less
               items: [
                 buildNavItem(
-                    icon: AppAssets.quranIcon, label: 'Quran', index: 0),
+                  icon: AppAssets.quranIcon,
+                  label: 'Quran',
+                  index: 0,
+                ),
                 buildNavItem(
-                    icon: AppAssets.hadethIcon, label: 'Hadeth', index: 1),
+                  icon: AppAssets.hadethIcon,
+                  label: 'Hadeth',
+                  index: 1,
+                ),
                 buildNavItem(
-                    icon: AppAssets.sebhaIcon, label: 'Sebha', index: 2),
+                  icon: AppAssets.sebhaIcon,
+                  label: 'Sebha',
+                  index: 2,
+                ),
                 buildNavItem(
-                    icon: AppAssets.radioIcon, label: 'Radio', index: 3),
+                  icon: AppAssets.radioIcon,
+                  label: 'Radio',
+                  index: 3,
+                ),
                 buildNavItem(icon: AppAssets.timeIcon, label: 'Time', index: 4),
               ],
             ),
           ),
-          body: tabList[selectedIndex],
+          body: SafeArea(
+            child: Column(
+              spacing: SizeConfig.getHeight(context) * .01,
+              children: [
+                Image(image: AssetImage(AppAssets.appBar)),
+                Expanded(
+                  child: tabList[selectedIndex],
+                ),
+
+              ],
+            ),
+          ),
         ),
       ],
-
     );
   }
 
@@ -85,11 +125,11 @@ class _HomeScreenState extends State<HomeScreen> {
     required int index,
   }) {
     bool isSelected = selectedIndex == index;
-
     return BottomNavigationBarItem(
-
       icon: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+        padding: EdgeInsets.symmetric(
+            horizontal: SizeConfig.getWidth(context) * 0.04,
+            vertical: SizeConfig.getHeight(context) * 0.006),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(66),
           color: isSelected ? AppColors.blackBg : AppColors.transparentColor,
@@ -105,4 +145,22 @@ class _HomeScreenState extends State<HomeScreen> {
       label: label,
     );
   }
+
+/// second way to handle the BackgroundImage of the tabs
+//   String getBackgroundImage() {
+//     switch (selectedIndex) {
+//       case 0:
+//         return AppAssets.quranBg;
+//       case 1:
+//         return AppAssets.hadethBg;
+//       case 2:
+//         return AppAssets.sebhaBg;
+//       case 3:
+//         return AppAssets.radioBg;
+//       case 4:
+//         return AppAssets.timeBg;
+//         default:
+//           return AppAssets.quranBg;
+//     }
+//   }
 }

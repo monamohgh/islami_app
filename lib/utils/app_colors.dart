@@ -6,4 +6,5 @@ class AppColors {
   static Color blackBg = Color(0x99212121);
   static Color white = Color(0xffFFFFFF);
   static Color transparentColor = Colors.transparent;
+  static Color gray = Color(0xff707070);
 }
