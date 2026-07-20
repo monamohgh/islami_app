@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:islami_app/home/tabs/quran/details/sura_details_screen1.dart';
 import 'package:islami_app/home/tabs/quran/details/sura_item_widget.dart';
 import 'package:islami_app/model/quran_resources.dart';
+import 'package:islami_app/utils/app_assets.dart';
 import 'package:islami_app/utils/app_colors.dart';
 import 'package:islami_app/utils/app_styles.dart';
 
@@ -16,6 +19,7 @@ class SuraDetailsScreen extends StatefulWidget {
 
 class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
   List<String> verses = [];
+  bool showFirstView = true;
 
   @override
   Widget build(BuildContext context) {
@@ -30,48 +34,76 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
       appBar: AppBar(
         iconTheme: IconThemeData(color: AppColors.primary),
         backgroundColor: AppColors.black,
-        title: Text(
-          QuranResources.englishQuranSuraList[index],
-          style: AppStyles.bold20Primary,
-        ),
-        centerTitle: true,
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: SizeConfig.getWidth(context) * .04,
-        ),
-        child: Column(
-          spacing: SizeConfig.getHeight(context) * .06,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              QuranResources.arabicQuranSuraList[index],
-              style: AppStyles.bold24Primary,
+              QuranResources.englishQuranSuraList[index],
+              style: AppStyles.bold20Primary,
             ),
-            Expanded(
-              child: verses.isEmpty
-                  ? Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
-                      ),
-                    )
-                  : ListView.separated(
-                      itemBuilder: (context, index) {
-                        return SuraItemWidget(
-                          content: verses[index],
-                          index: index,
-                        );
-                      },
-                      separatorBuilder: (context, index) {
-                        return SizedBox(
-                          height: SizeConfig.getHeight(context) * 0.02,
-                        );
-                      },
-                      itemCount: verses.length,
-                    ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.transparent,
+                shadowColor: Colors.transparent,
+                elevation: 0,
+              ),
+              onPressed: () {
+                setState(() {
+                  showFirstView = !showFirstView;
+                });
+              },
+              child: Image(image: AssetImage(AppAssets.switchButton)),
             ),
           ],
         ),
+        centerTitle: true,
       ),
+      body: showFirstView
+          ? Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: SizeConfig.getWidth(context) * .04,
+              ),
+              child: Column(
+                spacing: SizeConfig.getHeight(context) * .02,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Image(image: AssetImage(AppAssets.imageLeftCorner)),
+                      Text(
+                        QuranResources.arabicQuranSuraList[index],
+                        style: AppStyles.bold24Primary,
+                      ),
+                      Image(image: AssetImage(AppAssets.imageRightCorner)),
+                    ],
+                  ),
+                  Expanded(
+                    child: verses.isEmpty
+                        ? Center(
+                            child: CircularProgressIndicator(
+                              color: AppColors.primary,
+                            ),
+                          )
+                        : ListView.separated(
+                            itemBuilder: (context, index) {
+                              return SuraItemWidget(
+                                content: verses[index],
+                                index: index,
+                              );
+                            },
+                            separatorBuilder: (context, index) {
+                              return SizedBox(
+                                height: SizeConfig.getHeight(context) * 0.02,
+                              );
+                            },
+                            itemCount: verses.length,
+                          ),
+                  ),
+                  Image(image: AssetImage(AppAssets.imageMosqueBottom)),
+                ],
+              ),
+            )
+          : SuraDetailsScreen1(),
     );
   }
 

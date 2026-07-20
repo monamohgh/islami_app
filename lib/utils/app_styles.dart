@@ -42,6 +42,11 @@ class AppStyles {
     fontWeight: FontWeight.bold,
     color: AppColors.white,
   );
+  static TextStyle bold36White = TextStyle(
+    fontSize: 36,
+    fontWeight: FontWeight.bold,
+    color: AppColors.white,
+  );
   static TextStyle bold12White = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.bold,

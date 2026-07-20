@@ -17,4 +17,11 @@ class AppAssets {
   static const String timeBg = 'assets/images/time_bg.png';
   static const String imageMostRecently = 'assets/images/img_most_recent.png';
   static const String suraNumber = 'assets/images/sura_number.png';
+  static const String imageLeftCorner = 'assets/images/img_left_corner.png';
+  static const String imageRightCorner = 'assets/images/img_right_corner.png';
+  static const String imageMosqueBottom = 'assets/images/img_mosque_bottom.png';
+  static const String switchButton = 'assets/images/switch_button.png';
+  static const String sebha = 'assets/images/sebha.png';
+
+
 }
