@@ -22,6 +22,11 @@ class AppAssets {
   static const String imageMosqueBottom = 'assets/images/img_mosque_bottom.png';
   static const String switchButton = 'assets/images/switch_button.png';
   static const String sebha = 'assets/images/sebha.png';
+  static const String hadethBgSlider = 'assets/images/hadeth_bg_slider.png';
+  static const String hadethRightCorner = 'assets/images/hadeth_right_corner.png';
+  static const String hadethLeftCorner = 'assets/images/hadeth_left_corner.png';
+  static const String hadethBottomMosque = 'assets/images/hadeth_bottom_mosque.png';
+
 
 
 }

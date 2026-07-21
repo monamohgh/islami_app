@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:islami_app/home/home_screen.dart';
 import 'package:islami_app/home/onBoarding_screen.dart';
+import 'package:islami_app/home/tabs/hadeth/hadeth_details.dart';
 import 'package:islami_app/home/tabs/quran/details/sura_details_screen.dart';
 import 'package:islami_app/home/tabs/quran/details/sura_details_screen1.dart';
 import 'package:islami_app/utils/app_colors.dart';
@@ -29,6 +30,7 @@ class MyApp extends StatelessWidget {
         AppRoutes.onBoardingRouteName: (context) => OnboardingScreen(),
         AppRoutes.suraDetailsRouteName: (context) => SuraDetailsScreen(),
         AppRoutes.suraDetails1RouteName: (context) => SuraDetailsScreen1(),
+        AppRoutes.hadethDetailsScreen:(context)=>HadethDetails(),
 
       },
     );
